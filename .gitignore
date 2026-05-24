@@ -1,0 +1,56 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# --- Editor / OS ---
+.vscode/launch.json
+.idea/
+.codeartsdoer
+.DS_Store
+Thumbs.db
+
+# --- Build artifacts ---
+dist/
+build/
+*.xml
+*.tmp
+*.log
+
+# --- User config (contains secrets) ---
+config.yaml
+
+# --- Runtime data (SQLite, cache, wx login state, etc.) ---
+data/
+data1/
+./db.db
+static/cache/
+static/wx_qrcode.png
+static/anti_bot*
+static/test.html
+static/fix.html
+
+# --- Doc conversion temp files ---
+doc2pdf/*.docx
+doc2pdf/*.pdf
+
+# --- Misc ---
+item
+demo.txt
+test.yaml
+test.py
+dock_build.bat
+.travis
+
+# --- Old upstream history backup (left here after .git cleanup) ---
+.git.old/
+
+# --- Visual companion brainstorming sessions ---
+.superpowers/
+
+# --- Local install logs ---
+pip-install*.log
+playwright-install*.log
+scaffold.log
