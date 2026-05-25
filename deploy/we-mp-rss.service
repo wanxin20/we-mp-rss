@@ -1,0 +1,26 @@
+[Unit]
+Description=we-mp-rss · WeChat MP scraper backend
+Documentation=https://github.com/rachelos/we-mp-rss
+After=network.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/root/we-mp-rss
+# 用 venv 里的 python,不要走系统 PATH
+Environment="PATH=/root/we-mp-rss/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+Environment="PYTHONUNBUFFERED=1"
+# 覆盖 init_sys.py:17 默认值 (Linux 上 USERNAME 是登录用户名,避免被污染)
+# !! 部署前改成你自己的强密码 !!
+Environment="USERNAME=admin"
+Environment="PASSWORD=CHANGE-ME-NOW"
+ExecStart=/root/we-mp-rss/.venv/bin/python main.py -job True
+Restart=on-failure
+RestartSec=5s
+# 日志追加到项目内,方便 tail 看
+StandardOutput=append:/root/we-mp-rss/server.log
+StandardError=append:/root/we-mp-rss/server.log
+
+[Install]
+WantedBy=multi-user.target
